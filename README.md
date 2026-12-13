@@ -2,11 +2,14 @@
 
 A tiny, pastel desktop agenda for your Google Calendar. Sign in with Google and it lists your upcoming events soonest-first: just the activity, the date and the time. Switch between **Today**, the **next 7 days** and the **next 30 days**. A big card at the top counts down to whatever is next, and each event disappears from the list once it's over.
 
-It's a plain web app (HTML, CSS and JavaScript, no build step, no server) that you can install to your desktop from Chrome or Edge.
+It comes in two forms:
+
+- **Web app**: a plain website (no build step, no server) at [tohfa101.github.io/up-next](https://tohfa101.github.io/up-next/) that you can install from Chrome or Edge.
+- **Desktop widget** (Windows): a small floating card that stays on top of your windows, lives in the system tray and stays signed in. See [Desktop widget](#desktop-widget).
 
 ## Use it
 
-1. Open the app's link (for example `https://YOUR-USERNAME.github.io/up-next/`).
+1. Open the app's link (for example `https://tohfa101.github.io/up-next/`).
 2. Click **Sign in with Google** and allow Up next to view your calendar events.
 3. **Install it on your desktop:**
    - **Chrome:** click the install icon at the right end of the address bar, or ⋮ menu → **Cast, save and share → Install page as app**.
@@ -16,6 +19,41 @@ It's a plain web app (HTML, CSS and JavaScript, no build step, no server) that y
    Up next then opens in its own window with its own icon, like any other app.
 
 The list refreshes every 5 minutes while the app is open. Google sign-in in a browser-only app lasts about an hour, so after that you'll see a **Reconnect** button. One click (no password, if you're still signed in to Google) and it keeps going. Your last list stays visible in the meantime, and events still drop off as they finish.
+
+## Desktop widget
+
+A floating version of Up next for Windows, in the `desktop/` folder. It's a frameless pastel card that sits in the corner of your screen above other windows, with a tray icon to show or hide it. Unlike the web app it **stays signed in**: you sign in once in your normal browser, and it refreshes every 5 minutes from then on.
+
+### Install
+
+1. Download `Up-next-1.0.0-win-x64.zip` (from the repo's Releases, or build it yourself, below) and unzip it somewhere permanent, such as `Documents\Up next`.
+2. Run **Up next.exe**. Windows SmartScreen may warn about an unknown publisher because the app isn't code-signed; click **More info → Run anyway**.
+3. **First launch only:** the widget asks for your Google **client file**. This is the `client_secret_….json` downloaded from Google Cloud for the "Desktop app" client (see [Set up Google sign-in](#2-set-up-google-sign-in-once-about-10-minutes), but choose **Desktop app** as the type). Up next copies it into its own settings, encrypted with your Windows account, so you can delete the download afterwards.
+4. Click **Sign in with Google**. Your browser opens, you pick your account and allow calendar access, and you're done.
+
+### Using it
+
+- **Drag** the pink header to move it. Resize from the edges. It remembers where you left it.
+- **✕** hides it. Click the **tray icon** (near the clock) to bring it back.
+- **⋯** or right-clicking the tray icon gives **Keep on top of other windows**, **Start with Windows**, **Refresh now**, **Move back to corner** and **Sign out**.
+
+### Good to know
+
+- While the Google project is in **Testing** mode, Google ends desktop sign-ins after **7 days**. The widget keeps showing your last list and asks you to sign in again. Publishing the app in Google Cloud (Audience → Publish app) removes this limit.
+- The client file and your sign-in are stored only on your PC (`%APPDATA%\Up next`), encrypted with Windows' own per-user protection. Nothing secret is in the app or this repo.
+
+### Build it
+
+On Windows with [Node.js](https://nodejs.org) installed:
+
+```sh
+cd desktop
+npm install
+npm start          # run it
+npm run dist       # make Up next Setup 1.0.0.exe and a portable .exe in desktop/dist
+```
+
+On Linux or macOS, `npm run dist:linux-zip` builds the Windows app folder in `desktop/dist/win-unpacked` without Wine.
 
 ## Run your own copy
 
@@ -80,3 +118,4 @@ Then open `http://localhost:8000` (make sure that origin is listed in your OAuth
 | `app.js` | Google sign-in, fetching events, the list |
 | `config.js` | Your Google OAuth client ID |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Make it installable as a desktop app and open offline |
+| `desktop/` | The floating Windows widget (Electron) |
