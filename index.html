@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Up next</title>
+<meta name="description" content="A tiny pastel agenda for your Google Calendar: what's coming up today, this week or this month.">
+<meta name="theme-color" content="#ffd9cc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4a3448" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>Up next</h1><p class="sub">Your Google Calendar, soonest first</p></div>
+    <div class="seg" role="group" aria-label="Range">
+      <button id="r-day" data-r="day" aria-pressed="false">Today <b id="c-day">·</b></button>
+      <button id="r-week" data-r="week" aria-pressed="true">Week <b id="c-week">·</b></button>
+      <button id="r-month" data-r="month" aria-pressed="false">Month <b id="c-month">·</b></button>
+    </div>
+  </div>
+  <div class="next" id="next">
+    <div class="stubL"><div><div class="mo">…</div><div class="dd">·</div><div class="wd">&nbsp;</div></div></div>
+    <div class="body">
+      <div class="lab">Next up</div>
+      <div class="title">Loading…</div>
+      <div class="meta">&nbsp;</div>
+      <div class="big" hidden></div>
+      <button class="gbtn" id="signin" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+        <span>Sign in with Google</span>
+      </button>
+    </div>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <div id="note"></div>
+  <div class="list" id="list"></div>
+  <div class="foot">
+    <span id="fresh"></span>
+    <button class="link" id="refresh" hidden>Refresh</button>
+    <button class="link" id="signout" hidden>Sign out</button>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="https://accounts.google.com/gsi/client" async onload="window.upnextGisReady && window.upnextGisReady()"></script>
+</body>
+</html>
