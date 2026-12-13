@@ -1,0 +1,61 @@
+{
+  "name": "up-next-desktop",
+  "productName": "Up next",
+  "version": "1.0.0",
+  "description": "A tiny pastel floating widget for your Google Calendar.",
+  "main": "src/main.js",
+  "author": "tohfa101",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:linux-zip": "electron-builder --win --x64 --dir -c.win.signAndEditExecutable=false && node scripts/set-exe-icon.js"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "5.2.8",
+    "@fontsource/nunito": "5.2.7"
+  },
+  "devDependencies": {
+    "electron": "39.2.7",
+    "electron-builder": "26.0.12",
+    "resedit": "2.0.3",
+    "pe-library": "1.0.1"
+  },
+  "build": {
+    "appId": "io.github.tohfa101.upnext",
+    "productName": "Up next",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "build/tray.png",
+      "node_modules/@fontsource/fredoka/files/fredoka-latin-*-normal.woff2",
+      "node_modules/@fontsource/nunito/files/nunito-latin-*-normal.woff2",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Up next"
+    },
+    "portable": {
+      "artifactName": "Up-next-portable-${version}.exe"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tohfa101/up-next.git"
+  }
+}
