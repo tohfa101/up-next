@@ -2,3 +2,7 @@
 client_secret*.json
 *.secret
 .env
+
+# Desktop widget build output
+desktop/node_modules/
+desktop/dist/
