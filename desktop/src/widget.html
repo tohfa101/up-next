@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'">
+<title>Up next</title>
+<link rel="stylesheet" href="widget.css">
+</head>
+<body>
+<div class="card">
+  <header class="head">
+    <div class="brand">
+      <h1>Up next</h1>
+      <span class="dot" id="dot" title=""></span>
+    </div>
+    <div class="tools">
+      <button class="icon" id="b-refresh" title="Refresh" aria-label="Refresh">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>
+      </button>
+      <button class="icon" id="b-menu" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+      </button>
+      <button class="icon" id="b-hide" title="Hide (click the tray icon to bring it back)" aria-label="Hide">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="seg" role="group" aria-label="Range">
+    <button data-r="day" aria-pressed="false">Today <b id="c-day">·</b></button>
+    <button data-r="week" aria-pressed="true">Week <b id="c-week">·</b></button>
+    <button data-r="month" aria-pressed="false">Month <b id="c-month">·</b></button>
+  </div>
+
+  <section class="next" id="next">
+    <div class="stub"><div class="mo" id="n-mo"></div><div class="dd" id="n-dd">·</div><div class="wd" id="n-wd"></div></div>
+    <div class="nbody">
+      <div class="lab" id="n-lab">Next up</div>
+      <div class="title" id="n-title">Loading…</div>
+      <div class="meta" id="n-meta"></div>
+      <div class="big" id="n-big" hidden></div>
+      <div class="actions" id="n-actions"></div>
+    </div>
+  </section>
+
+  <div class="note" id="note" hidden></div>
+  <main class="list" id="list"></main>
+  <footer class="foot" id="fresh"></footer>
+</div>
+<script src="widget.js"></script>
+</body>
+</html>
